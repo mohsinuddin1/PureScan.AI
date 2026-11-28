@@ -167,7 +167,7 @@ Every blog post **must** be published across **all 26 active locales** configure
 
 ---
 
-## 2. Master Topic Index (Blogs 1–63)
+## 2. Master Topic Index (Blogs 1–64)
 
 > **Rule**: Every new blog post MUST cover a topic that is **distinct** from all entries below. Check this index before selecting a topic.
 
@@ -500,6 +500,12 @@ Every blog post **must** be published across **all 26 active locales** configure
 - **Image**: `https://images.unsplash.com/photo-1598256989800-fe5f95da9787?q=80&w=1200&auto=format&fit=crop`
 - **Topics Covered**: Physiological mechanisms of dull, lifeless, grayish skin; retention hyperkeratosis and stratum corneum desquamation deceleration (turnover extending from 28 to 45+ days); tissue kallikrein enzymes (KLK5, KLK7) degradation of corneodesmosomes and decline with age/dehydration; optical physics of skin radiance (specular light reflection from smooth hydrated surfaces vs. diffuse light scattering from stacked, disorganized corneocytes casting micro-shadows); why abrasive physical scrubs (walnut shells, apricot pits) cause micro-lacerations and rebound hyperkeratosis; biochemical gentle exfoliation via alpha-hydroxy acids (glycolic acid, lactic acid) activating desquamative proteinases without friction; impact of indoor climate-controlled environments and sedentary living on papillary dermal microcirculation and oxygenation; dietary carotenoids (beta-carotene, lycopene) conferring measurable warm red/yellow optical undertones; advanced glycation end-products (AGEs) cross-linking collagen and imparting sallow yellowish-gray tones; 4-step AI scanning methodology with Klar.
 - **Target Queries**: why is my skin so dull, how to get glowing skin, dull skin causes, skin looks gray and lifeless, best exfoliation for dull skin, dull skin dead cell buildup, glycolic acid vs physical scrub.
+
+### Blog 64 — Why Do Stretch Marks Form and Do Creams Work?
+- **Badge**: Body Care & Skin Elasticity
+- **Image**: `https://images.unsplash.com/photo-1494564930640-264a970b5241?q=80&w=1200&auto=format&fit=crop`
+- **Topics Covered**: Striae distensae pathophysiology (dermal collagen I/III and fibrillin microfibril rupture at 0.5–3 mm depth), cortisol and glucocorticoid suppression of fibroblasts, acute inflammatory *striae rubrae* vs. mature atrophic *striae albae*, dietary glycation (AGEs) stiffening collagen, why cocoa butter, shea butter, olive oil, and petrolatum stay in the 10–20 µm stratum corneum and fail RCTs/Cochrane reviews, modest evidence for prescription tretinoin (0.1%, strictly contraindicated in pregnancy/lactation) and early hyaluronic acid/*Centella asiatica* on fresh red striae, hidden hazards in stretch mark creams (`Parfum` and oxidized terpenes, `Retinyl Palmitate`, `Propylparaben`/`Butylparaben`/`BHT`, comedogenic `Isopropyl Myristate`), EU Cosmetics Regulation (EC) 1223/2009 & SCCS/1643/22 limits, how Klar audits body creams and oils.
+- **Target Queries**: why do stretch marks form, do stretch mark creams work, does cocoa butter prevent stretch marks, striae rubrae vs striae albae, pregnancy stretch mark cream ingredients to avoid.
 
 ---
 
