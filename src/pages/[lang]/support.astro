@@ -7,12 +7,14 @@ export function getStaticPaths() {
 import { getTranslations } from '../../lib/i18n-utils';
 import Layout from '../../layouts/Layout.astro';
 import { SupportIsland } from '../../components/Islands.jsx';
+import { shouldIndexLocalePage } from '../../lib/seo-guard.js';
 
 const lang = Astro.params.lang || Astro.currentLocale || 'en';
+const isIndexedLocale = shouldIndexLocalePage(lang);
 const translations = await getTranslations(lang);
 const metaTitle = translations?.support?.pageMetaTitle || 'Support - Klar (formerly PureScan AI)';
 const metaDesc = translations?.support?.pageMetaDesc || 'Contact the Klar support team for help with food scanning, cosmetic checks, or your account.';
 ---
-<Layout title={metaTitle} description={metaDesc}>
+<Layout title={metaTitle} description={metaDesc} noindex={!isIndexedLocale}>
   <SupportIsland client:load lang={lang} translations={translations} />
 </Layout>

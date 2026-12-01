@@ -7,12 +7,14 @@ export function getStaticPaths() {
 import { getTranslations } from '../../lib/i18n-utils';
 import Layout from '../../layouts/Layout.astro';
 import Grading from '../../components/Grading.jsx';
+import { shouldIndexLocalePage } from '../../lib/seo-guard.js';
 const lang = Astro.params.lang || Astro.currentLocale || 'en';
+const isIndexedLocale = shouldIndexLocalePage(lang);
 const translations = await getTranslations(lang);
 import { GradingIsland } from '../../components/Islands.jsx';
 const metaTitle = translations?.grading?.pageMetaTitle || (translations?.pageTitle ? `${translations.pageTitle} | Klar` : "Grading System — Scientific Health & Toxicity Scores | Klar");
 const metaDesc = translations?.grading?.pageMetaDesc || translations?.introPara1 || "Explore Klar's scientific grading system for food and cosmetics. Learn how AI calculates toxicity hazard scores, Nutri-Score, and NOVA ratings.";
 ---
-<Layout title={metaTitle} description={metaDesc}>
+<Layout title={metaTitle} description={metaDesc} noindex={!isIndexedLocale}>
   <GradingIsland client:load  lang={lang} translations={translations} />
 </Layout>

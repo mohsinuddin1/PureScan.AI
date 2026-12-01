@@ -10,8 +10,10 @@ import Navbar from '../../../components/Navbar.jsx';
 import { Image } from 'astro:assets';
 import logoImg from '../../../assets/logo.png';
 import { useTranslations } from '../../../lib/i18n-utils';
+import { shouldIndexLocalePage } from '../../../lib/seo-guard.js';
 
 const lang = Astro.params.lang || Astro.currentLocale || 'en';
+const isIndexedLocale = shouldIndexLocalePage(lang);
 const t = useTranslations(lang);
 const currentBlogPosts = await getCollection('blog', ({ id }) => id.toLowerCase().startsWith(`${lang.toLowerCase()}/`));
 
@@ -42,6 +44,7 @@ const copyright = (t('footer.copyright', '© {year} Klar (formerly PureScan AI).
   title={metaTitle}
   shortTitle={metaShortTitle}
   description={metaDescription}
+  noindex={!isIndexedLocale}
 >
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",

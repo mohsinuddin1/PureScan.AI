@@ -23,8 +23,10 @@ const { competitor } = Astro.params;
 const compData = getCompetitor(competitor);
 const name = compData.name;
 
-const pageTitle = `Klar vs ${name} — The Best Alternative`;
-const pageDesc = `Klar vs ${name}: Compare features and see why Klar is the top AI food and cosmetic scanner for detecting hidden toxins, allergens, and additives.`;
+const pageTitle = competitor === 'ewg'
+  ? 'Best EWG Healthy Living Alternative (2026) | Klar vs EWG'
+  : `Klar vs ${name} (2026): Best Free ${name} Alternative`;
+const pageDesc = `Compare Klar vs ${name} on AI label OCR, food and cosmetic coverage, allergen alerts, and pricing. See why shoppers switch to Klar.`;
 
 const siteUrl = 'https://scaningredients.com';
 const pageUrl = `${siteUrl}/alternatives/${competitor}`;
@@ -93,4 +95,38 @@ const schemaData = {
 <Layout title={pageTitle} description={pageDesc}>
   <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
   <AlternativeIsland client:load lang={lang} translations={translations} competitor={competitor} />
+
+  {/* Static SSR Quick Answer & Feature Comparison Table for Search & Generative AI Extraction */}
+  <section class="max-w-5xl mx-auto px-4 md:px-6 py-12 border-t border-slate-100">
+    <div class="quick-answer bg-emerald-50/70 border border-emerald-200 rounded-2xl p-6 mb-10">
+      <h2 class="text-xl font-extrabold text-slate-900 mb-2">Quick Answer: Why Choose Klar as a {name} Alternative?</h2>
+      <p class="text-slate-700 font-medium leading-relaxed m-0">
+        {compData.summary} Klar scans both barcodes and raw packaging text via AI camera OCR, checks 14+ allergens and chronic conditions, and evaluates food &amp; cosmetics against PubMed, EFSA, SCCS, and FDA standards free on iOS and Android.
+      </p>
+    </div>
+
+    <h2 class="text-2xl font-extrabold text-slate-900 mb-4">Klar vs {name}: Feature Comparison</h2>
+    <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200">
+          <tr>
+            <th class="py-3.5 px-4 font-bold text-slate-900">Feature</th>
+            <th class="py-3.5 px-4 font-bold text-emerald-700">Klar</th>
+            <th class="py-3.5 px-4 font-bold text-slate-700">{name}</th>
+            <th class="py-3.5 px-4 font-bold text-slate-700">Notes</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {(compData.features || []).map((row) => (
+            <tr>
+              <td class="py-3 px-4 font-semibold text-slate-800">{row.feature}</td>
+              <td class="py-3 px-4 font-bold text-emerald-700">{row.klar === true ? 'Yes' : String(row.klar)}</td>
+              <td class="py-3 px-4 text-slate-600">{row.comp === true ? 'Yes' : row.comp === false ? 'No' : String(row.comp)}</td>
+              <td class="py-3 px-4 text-slate-500">{row.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
 </Layout>

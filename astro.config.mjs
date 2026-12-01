@@ -9,7 +9,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { isUntranslatedBody } from './src/lib/seo-guard.js';
+import { isUntranslatedBody, shouldIndexBlogPost, shouldIndexLocalePage } from './src/lib/seo-guard.js';
 
 // Ensure environment variables from .env are available in process.env during dev and build
 const env = loadEnv('development', process.cwd(), '');
@@ -108,13 +108,17 @@ if (fs.existsSync(blogRootDir)) {
 
       const fmEnd = raw.indexOf('---', raw.indexOf('---') + 3);
       const body = fmEnd !== -1 ? raw.slice(fmEnd + 3) : raw;
-      if (isUntranslatedBody(loc, body)) {
+      const idMatch = raw.match(/^id:\s*(\d+)/m);
+      const blogId = idMatch ? Number(idMatch[1]) : 0;
+      if (isUntranslatedBody(loc, body) || !shouldIndexBlogPost(loc, blogId, urlPath)) {
         untranslatedBlogPaths.add(urlPath);
         untranslatedBlogPaths.add(urlPath.toLowerCase());
       }
     }
   }
 }
+
+const allConfiguredLocales = new Set(['en', 'bg', 'ar', 'ar-ma', 'cs', 'da', 'de', 'el', 'es', 'fi', 'fr', 'hu', 'it', 'ja', 'ko', 'lt', 'lv', 'nl', 'no', 'pl', 'pt', 'ro', 'ru', 'sv', 'tr', 'zh']);
 
 // https://astro.build/config
 export default defineConfig({
@@ -131,8 +135,14 @@ export default defineConfig({
       // Exclude utility and auth-wall pages
       if (pathname.endsWith('/delete-account') || pathname === '/pro') return false;
 
-      // Exclude untranslated English-body non-EN blog posts from sitemap
+      // Exclude untranslated or Tier 2/Tier 3 non-winner blog posts from sitemap
       if (untranslatedBlogPaths.has(pathname) || untranslatedBlogPaths.has(pathname.toLowerCase())) return false;
+
+      // Exclude non-blog hub pages for Tier 2/Tier 3 paused locales (pages remain live with noindex)
+      const firstSeg = pathname.split('/').filter(Boolean)[0]?.toLowerCase();
+      if (firstSeg && allConfiguredLocales.has(firstSeg) && firstSeg !== 'en' && !shouldIndexLocalePage(firstSeg)) {
+        if (!pathname.toLowerCase().includes('/blog/')) return false;
+      }
 
       return true;
     },

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import SpeedInsights from "@vercel/speed-insights/astro";
 import StickyAppBanner from '../components/StickyAppBanner.jsx';
 import StoreQrHover from '../components/StoreQrHover.astro';
+import { shouldIndexLocalePage } from '../lib/seo-guard.js';
 
 interface Props {
   title?: string;
@@ -184,7 +185,7 @@ function formatPageTitle(rawTitle: string | undefined): string {
   clean = clean.replace(/['"]/g, '');
   
   const ampCount = (clean.match(/&/g) || []).length;
-  const maxSafeLen = Math.max(35, 62 - (ampCount * 4));
+  const maxSafeLen = Math.max(35, 64 - (ampCount * 4));
   
   if (clean.length <= maxSafeLen) return clean;
   
@@ -293,7 +294,7 @@ if (Astro.response && Astro.response.headers) {
           <link rel="alternate" hreflang={loc} href={url} />
         ))
       ) : isMultiLang ? (
-        locales.map((locale) => (
+        locales.filter((locale) => shouldIndexLocalePage(locale)).map((locale) => (
           <link rel="alternate" hreflang={locale} href={getAlternateUrl(locale)} />
         ))
       ) : null

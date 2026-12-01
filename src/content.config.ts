@@ -6,6 +6,7 @@ const blogCollection = defineCollection({
   schema: z.object({
     id: z.number(),
     title: z.string(),
+    seoTitle: z.string().optional(),
     badge: z.string(),
     description: z.string(),
     image: z.string(),

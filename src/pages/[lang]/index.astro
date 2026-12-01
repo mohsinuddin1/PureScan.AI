@@ -7,8 +7,10 @@ export function getStaticPaths() {
 import Layout from '../../layouts/Layout.astro';
 import Homepage from '../../components/homepage/Homepage.astro';
 import { useTranslations, getTranslations } from '../../lib/i18n-utils';
+import { shouldIndexLocalePage } from '../../lib/seo-guard.js';
 
 const lang = Astro.params.lang || Astro.currentLocale || 'en';
+const isIndexedLocale = shouldIndexLocalePage(lang);
 const t = useTranslations(lang);
 const translations = getTranslations(lang);
 const metaTitle = t('home.metaTitle', 'Klar - Food & Cosmetic Scanner');
@@ -18,7 +20,7 @@ const localizedFaqs = (Array.isArray(translations?.home?.faqs) && translations.h
   : null;
 ---
 
-<Layout title={metaTitle} description={metaDescription} includeAppSchema={true}>
+<Layout title={metaTitle} description={metaDescription} includeAppSchema={true} noindex={!isIndexedLocale}>
   {localizedFaqs && (
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
